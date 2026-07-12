@@ -27,32 +27,28 @@
 四个文件均可独立运行，只计算本问并在 `outputs/data/` 写入对应的
 `problem1_summary.json` 至 `problem4_summary.json`：
 
-```powershell
+```cmd
 conda activate msm
-python -m b_problem.problem_1 --project-root .
-python -m b_problem.problem_2 --project-root .
-python -m b_problem.problem_3 --project-root .
-python -m b_problem.problem_4 --project-root .
-```
+python -m b_problem.problem_1
+python -m b_problem.problem_2
+python -m b_problem.problem_3
+python -m b_problem.problem_4 
 
-安装为可编辑项目后，也可以直接使用 `problem_1`、`problem_2`、
-`problem_3`、`problem_4` 四个命令。变量名和公式符号保留英文，代码注释、
-文档字符串、异常信息和控制台提示均使用中文。
 
 ## 运行环境
 
 已按用户指定使用 Conda 环境 `msm`：
 
-```powershell
+```cmd
 conda activate msm
-python -m pip install -e ".[dev]"
-python -m b_problem.cli --project-root .
+python -m pip install -e 
+python -m b_problem.cli
 python -m pytest
 ```
 
 重新生成全部论文数据、表格和图件并编译论文：
 
-```powershell
+```cmd
 conda activate msm
 python -m b_problem.cli --project-root .
 Set-Location paper
@@ -101,6 +97,6 @@ b_problem_project/
 - `outputs/tables/problem4_*`：后验参数、后验策略、利润分位数和有限场景最优频率。
 - `outputs/data/results_summary.json`：论文核心数字的统一汇总。
 
-上述目录和文件均可由 `python -m b_problem.cli --project-root .` 重新生成。
+上述目录和文件均可由 `python -m b_problem.cli` 重新生成。
 
 固定随机种子为 `20240902`。解析优化不依赖随机种子；随机数仅用于仿真验证和扰动 Sobol 后验场景。
