@@ -50,7 +50,7 @@ python -m pytest
 
 ```cmd
 conda activate msm
-python -m b_problem.cli --project-root .
+python -m b_problem.cli
 Set-Location paper
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 xelatex -interaction=nonstopmode -halt-on-error main.tex

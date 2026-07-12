@@ -28,11 +28,11 @@ project_name/
 
 ## 当前项目运行
 
-```powershell
+```cmd
 cd b_problem_project
 conda activate msm
-python -m pip install -e ".[dev]"
-python -m b_problem.cli --project-root .
+python -m pip install -e 
+python -m b_problem.cli
 ```
 
 分别运行四问时，将入口替换为 `b_problem.problem_1` 至 `b_problem.problem_4`。
