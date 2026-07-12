@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cumcm-b-production-decision"
+version = "1.0.0"
+description = "2024 CUMCM Problem B: acceptance sampling and closed-loop production decisions"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scipy>=1.10",
+  "matplotlib>=3.7",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+problem_1 = "b_problem.problem_1:main"
+problem_2 = "b_problem.problem_2:main"
+problem_3 = "b_problem.problem_3:main"
+problem_4 = "b_problem.problem_4:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

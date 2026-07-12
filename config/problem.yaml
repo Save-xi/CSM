@@ -1,0 +1,70 @@
+runtime:
+  seed: 20240902
+  simulation_replications: 100000
+
+sampling:
+  nominal_rate: 0.10
+  reject_confidence: 0.95
+  accept_confidence: 0.90
+  # These design points tune efficiency; they do not weaken anytime validity.
+  good_design_rate: 0.05
+  bad_design_rate: 0.15
+  common_cap: 700
+  curve_max_n: 4000
+  fixed_search_max_n: 5000
+
+bayes:
+  prior_alpha: 0.5
+  prior_beta: 0.5
+  sample_size_per_rate: 200
+  scenarios: 512
+
+problem2_cases:
+  - case: 1
+    component1: {defect_rate: 0.10, purchase_cost: 4, inspection_cost: 2}
+    component2: {defect_rate: 0.10, purchase_cost: 18, inspection_cost: 3}
+    product: {defect_rate: 0.10, assembly_cost: 6, inspection_cost: 3, price: 56, exchange_loss: 6, disassembly_cost: 5}
+  - case: 2
+    component1: {defect_rate: 0.20, purchase_cost: 4, inspection_cost: 2}
+    component2: {defect_rate: 0.20, purchase_cost: 18, inspection_cost: 3}
+    product: {defect_rate: 0.20, assembly_cost: 6, inspection_cost: 3, price: 56, exchange_loss: 6, disassembly_cost: 5}
+  - case: 3
+    component1: {defect_rate: 0.10, purchase_cost: 4, inspection_cost: 2}
+    component2: {defect_rate: 0.10, purchase_cost: 18, inspection_cost: 3}
+    product: {defect_rate: 0.10, assembly_cost: 6, inspection_cost: 3, price: 56, exchange_loss: 30, disassembly_cost: 5}
+  - case: 4
+    component1: {defect_rate: 0.20, purchase_cost: 4, inspection_cost: 1}
+    component2: {defect_rate: 0.20, purchase_cost: 18, inspection_cost: 1}
+    product: {defect_rate: 0.20, assembly_cost: 6, inspection_cost: 2, price: 56, exchange_loss: 30, disassembly_cost: 5}
+  - case: 5
+    component1: {defect_rate: 0.10, purchase_cost: 4, inspection_cost: 8}
+    component2: {defect_rate: 0.20, purchase_cost: 18, inspection_cost: 1}
+    product: {defect_rate: 0.10, assembly_cost: 6, inspection_cost: 2, price: 56, exchange_loss: 10, disassembly_cost: 5}
+  - case: 6
+    component1: {defect_rate: 0.05, purchase_cost: 4, inspection_cost: 2}
+    component2: {defect_rate: 0.05, purchase_cost: 18, inspection_cost: 3}
+    product: {defect_rate: 0.05, assembly_cost: 6, inspection_cost: 3, price: 56, exchange_loss: 10, disassembly_cost: 40}
+
+problem3:
+  components:
+    - {name: C1, defect_rate: 0.10, purchase_cost: 2, inspection_cost: 1}
+    - {name: C2, defect_rate: 0.10, purchase_cost: 8, inspection_cost: 1}
+    - {name: C3, defect_rate: 0.10, purchase_cost: 12, inspection_cost: 2}
+    - {name: C4, defect_rate: 0.10, purchase_cost: 2, inspection_cost: 1}
+    - {name: C5, defect_rate: 0.10, purchase_cost: 8, inspection_cost: 1}
+    - {name: C6, defect_rate: 0.10, purchase_cost: 12, inspection_cost: 2}
+    - {name: C7, defect_rate: 0.10, purchase_cost: 8, inspection_cost: 1}
+    - {name: C8, defect_rate: 0.10, purchase_cost: 12, inspection_cost: 2}
+  semiproducts:
+    - {name: S1, children: [C1, C2, C3], defect_rate: 0.10, assembly_cost: 8, inspection_cost: 4, disassembly_cost: 6}
+    - {name: S2, children: [C4, C5, C6], defect_rate: 0.10, assembly_cost: 8, inspection_cost: 4, disassembly_cost: 6}
+    - {name: S3, children: [C7, C8], defect_rate: 0.10, assembly_cost: 8, inspection_cost: 4, disassembly_cost: 6}
+  final:
+    name: F
+    children: [S1, S2, S3]
+    defect_rate: 0.10
+    assembly_cost: 8
+    inspection_cost: 6
+    disassembly_cost: 10
+    price: 200
+    exchange_loss: 40
