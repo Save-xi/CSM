@@ -1,17 +1,47 @@
+# 本地工具与临时目录
+/.agents/
+/.codex/
+**/tmp/
+
+# Python 缓存与构建产物
 __pycache__/
 *.py[cod]
 .pytest_cache/
 *.egg-info/
 build/
 dist/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 编辑器与系统文件
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 重复压缩备份
 *.rar
-paper/*.aux
-paper/*.log
-paper/*.out
-paper/*.toc
-paper/main.pdf
-outputs/data/
-outputs/tables/
-outputs/figures/
-outputs/pdf/main.*
-tmp/
+
+# 数学建模程序生成的中间结果
+**/outputs/data/
+**/outputs/tables/
+**/outputs/figures/
+**/outputs/pdf/main.*
+
+# LaTeX 编译中间文件
+**/paper/*.aux
+**/paper/*.log
+**/paper/*.out
+**/paper/*.toc
+**/paper/main.pdf
+
+# 含联系人信息的本地培训管理文件，不公开上传
+/2026年国赛培训与考核计划.pdf
